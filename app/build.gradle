@@ -6,12 +6,13 @@ android {
     namespace 'com.aboezzat.proxyrouter'
     compileSdk 35
 
+    def ciRun = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
     defaultConfig {
         applicationId 'com.aboezzat.proxyrouter'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 100000 + ciRun
+        versionName "0.2.${ciRun}"
     }
 
     compileOptions {
